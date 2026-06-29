@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Interaktif Fisika - Kuat Arus Listrik</title>
+
+<style>
+body{
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to right,#4facfe,#00f2fe);
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:85%;
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    margin-top:30px;
+    border-radius:20px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.3);
+}
+
+h1,h2{
+    text-align:center;
+    color:#0d47a1;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#0d47a1;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1565c0;
+}
+
+.soal{
+    margin-bottom:25px;
+}
+
+.opsi{
+    margin:8px 0;
+}
+
+.hidden{
+    display:none;
+}
+
+.hasil{
+    text-align:center;
+    font-size:22px;
+    color:#0d47a1;
+}
+
+img{
+    max-width:250px;
+    display:block;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="halamanAwal">
+
+<h1>KUIS INTERAKTIF FISIKA</h1>
+<h2>Materi Kuat Arus Listrik</h2>
+
+<label>Nama</label>
+<input type="text" id="nama">
+
+<label>Kelas</label>
+<select id="kelas">
+<option value="">Pilih Kelas</option>
+<option>XIIA</option>
+<option>XIIB</option>
+<option>XIIC</option>
+</select>
+
+<label>No Absen</label>
+<input type="number" id="absen">
+
+<center>
+<button onclick="mulaiKuis()">Mulai Kuis</button>
+</center>
+
+</div>
+
+<div class="container hidden" id="kuis">
+
+<h2 id="identitas"></h2>
+
+<form id="formKuis">
+
+<div class="soal">
+<p><b>1.</b> Sebuah charger ponsel mengalirkan muatan listrik sebesar 360 C selama 2 menit. Berapakah kuat arus listriknya?</p>
+<div class="opsi"><input type="radio" name="q1" value="A"> A. 1 A</div>
+<div class="opsi"><input type="radio" name="q1" value="B"> B. 2 A</div>
+<div class="opsi"><input type="radio" name="q1" value="C"> C. 3 A</div>
+<div class="opsi"><input type="radio" name="q1" value="D"> D. 4 A</div>
+<div class="opsi"><input type="radio" name="q1" value="E"> E. 5 A</div>
+</div>
+
+<div class="soal">
+<p><b>2.</b> Lampu taman dialiri arus 0,5 A selama 10 detik. Besar muatan listrik yang mengalir adalah….</p>
+<div class="opsi"><input type="radio" name="q2" value="A"> A. 2 C</div>
+<div class="opsi"><input type="radio" name="q2" value="B"> B. 3 C</div>
+<div class="opsi"><input type="radio" name="q2" value="C"> C. 4 C</div>
+<div class="opsi"><input type="radio" name="q2" value="D"> D. 5 C</div>
+<div class="opsi"><input type="radio" name="q2" value="E"> E. 6 C</div>
+</div>
+
+<div class="soal">
+<p><b>3.</b> Sebuah baterai litium pada sepeda listrik mampu mengalirkan muatan 7200 C dalam waktu 1 jam. Kuat arus rata-ratanya adalah….</p>
+<div class="opsi"><input type="radio" name="q3" value="A"> A. 1 A</div>
+<div class="opsi"><input type="radio" name="q3" value="B"> B. 2 A</div>
+<div class="opsi"><input type="radio" name="q3" value="C"> C. 3 A</div>
+<div class="opsi"><input type="radio" name="q3" value="D"> D. 4 A</div>
+<div class="opsi"><input type="radio" name="q3" value="E"> E. 5 A</div>
+</div>
+
+<div class="soal">
+<p><b>4.</b> Sebuah elemen volta menghasilkan arus 0,25 A. Berapa muatan yang mengalir selama 8 menit?</p>
+<div class="opsi"><input type="radio" name="q4" value="A"> A. 60 C</div>
+<div class="opsi"><input type="radio" name="q4" value="B"> B. 80 C</div>
+<div class="opsi"><input type="radio" name="q4" value="C"> C. 100 C</div>
+<div class="opsi"><input type="radio" name="q4" value="D"> D. 120 C</div>
+<div class="opsi"><input type="radio" name="q4" value="E"> E. 150 C</div>
+</div>
+
+<div class="soal">
+<p><b>5.</b> Sebuah power bank mengalirkan muatan 1800 C selama 15 menit. Besar arusnya adalah….</p>
+<div class="opsi"><input type="radio" name="q5" value="A"> A. 1 A</div>
+<div class="opsi"><input type="radio" name="q5" value="B"> B. 2 A</div>
+<div class="opsi"><input type="radio" name="q5" value="C"> C. 3 A</div>
+<div class="opsi"><input type="radio" name="q5" value="D"> D. 4 A</div>
+<div class="opsi"><input type="radio" name="q5" value="E"> E. 5 A</div>
+</div>
+
+<div class="soal">
+<p><b>6.</b> Sebuah amperemeter menunjukkan angka berikut.</p>
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Ammeter_symbol.svg">
+
+<p>Jika jarum menunjuk skala 30 dari 50 dan batas ukur 5 A, maka arus yang terbaca adalah….</p>
+
+<div class="opsi"><input type="radio" name="q6" value="A"> A. 2 A</div>
+<div class="opsi"><input type="radio" name="q6" value="B"> B. 3 A</div>
+<div class="opsi"><input type="radio" name="q6" value="C"> C. 4 A</div>
+<div class="opsi"><input type="radio" name="q6" value="D"> D. 5 A</div>
+<div class="opsi"><input type="radio" name="q6" value="E"> E. 6 A</div>
+</div>
+
+<div class="soal">
+<p><b>7.</b> Sebuah voltmeter memiliki batas ukur 15 V dan skala maksimum 50. Jika jarum menunjuk angka 40 maka tegangan yang terbaca adalah….</p>
+<div class="opsi"><input type="radio" name="q7" value="A"> A. 10 V</div>
+<div class="opsi"><input type="radio" name="q7" value="B"> B. 11 V</div>
+<div class="opsi"><input type="radio" name="q7" value="C"> C. 12 V</div>
+<div class="opsi"><input type="radio" name="q7" value="D"> D. 13 V</div>
+<div class="opsi"><input type="radio" name="q7" value="E"> E. 14 V</div>
+</div>
+
+<div class="soal">
+<p><b>8. (HOTS)</b> Sebuah mobil listrik menggunakan baterai yang dapat mengalirkan arus 8 A selama 3 jam. Berapa total muatan listrik yang disuplai baterai?</p>
+<div class="opsi"><input type="radio" name="q8" value="A"> A. 43.200 C</div>
+<div class="opsi"><input type="radio" name="q8" value="B"> B. 57.600 C</div>
+<div class="opsi"><input type="radio" name="q8" value="C"> C. 72.000 C</div>
+<div class="opsi"><input type="radio" name="q8" value="D"> D. 86.400 C</div>
+<div class="opsi"><input type="radio" name="q8" value="E"> E. 96.000 C</div>
+</div>
+
+<div class="soal">
+<p><b>9. (HOTS)</b> Sebuah panel surya mengisi baterai dengan muatan 10.800 C dalam waktu 30 menit. Berapakah arus pengisian baterai?</p>
+<div class="opsi"><input type="radio" name="q9" value="A"> A. 4 A</div>
+<div class="opsi"><input type="radio" name="q9" value="B"> B. 5 A</div>
+<div class="opsi"><input type="radio" name="q9" value="C"> C. 6 A</div>
+<div class="opsi"><input type="radio" name="q9" value="D"> D. 7 A</div>
+<div class="opsi"><input type="radio" name="q9" value="E"> E. 8 A</div>
+</div>
+
+<div class="soal">
+<p><b>10. (HOTS)</b> Dua baterai identik masing-masing mengalirkan arus 2 A selama 15 menit. Jika keduanya digunakan secara bersamaan, total muatan listrik yang dihasilkan adalah….</p>
+<div class="opsi"><input type="radio" name="q10" value="A"> A. 1800 C</div>
+<div class="opsi"><input type="radio" name="q10" value="B"> B. 2400 C</div>
+<div class="opsi"><input type="radio" name="q10" value="C"> C. 3000 C</div>
+<div class="opsi"><input type="radio" name="q10" value="D"> D. 3600 C</div>
+<div class="opsi"><input type="radio" name="q10" value="E"> E. 4200 C</div>
+</div>
+
+<center>
+<button type="button" onclick="cekJawaban()">Selesai</button>
+</center>
+
+</form>
+
+</div>
+
+<div class="container hidden" id="hasil">
+<h2>Hasil Kuis</h2>
+<div class="hasil" id="nilai"></div>
+</div>
+
+<script>
+
+function mulaiKuis(){
+let nama=document.getElementById("nama").value;
+let kelas=document.getElementById("kelas").value;
+let absen=document.getElementById("absen").value;
+
+if(nama=="" || kelas=="" || absen==""){
+alert("Lengkapi data terlebih dahulu!");
+return;
+}
+
+document.getElementById("halamanAwal").classList.add("hidden");
+document.getElementById("kuis").classList.remove("hidden");
+
+document.getElementById("identitas").innerHTML=
+nama+" | "+kelas+" | Absen "+absen;
+}
+
+function cekJawaban(){
+
+let kunci={
+q1:"C",
+q2:"D",
+q3:"B",
+q4:"D",
+q5:"B",
+q6:"B",
+q7:"C",
+q8:"D",
+q9:"C",
+q10:"D"
+};
+
+let skor=0;
+
+for(let i=1;i<=10;i++){
+let jawaban=document.querySelector('input[name="q'+i+'"]:checked');
+if(jawaban){
+if(jawaban.value===kunci['q'+i]){
+skor+=10;
+}
+}
+}
+
+document.getElementById("kuis").classList.add("hidden");
+document.getElementById("hasil").classList.remove("hidden");
+
+document.getElementById("nilai").innerHTML=
+"Skor Anda : <b>"+skor+"</b>/100";
+}
+
+</script>
+
+</body>
+</html>
